@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My National Parks Map</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+       body {
+    background-color: #e8f5e9;
+
+    background-image:
+    radial-gradient(circle at 20px 20px, #66bb6a 3px, transparent 3px),
+    radial-gradient(circle at 70px 70px, #81c784 2px, transparent 2px);
+
+    background-size: 90px 90px;
+   }
+  
+     h1 {
+    font-family: 'Press Start 2P', cursive;
+    text-align: center;
+    color: #1b5e20;
+    margin-top: 20px;
+
+    text-shadow:
+        3px 3px #a5d6a7,
+        0 0 15px rgba(76,175,80,0.5);
+   }
+
+     #map {
+    height: 600px;
+    width: 90%;
+    margin: auto;
+    border-radius: 35px;
+
+    overflow: hidden;
+
+    border: 6px solid #2e7d32;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .leaflet-popup-content-wrapper {
+    background: #fff4e6;
+
+    border-radius: 20px;
+
+    border: 3px solid #ffb74d;
+
+    font-family: 'Press Start 2P', cursive;
+
+    color: #4e342e;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.leaflet-popup-tip {
+    background: #fff4e6;
+}
+
+.leaflet-popup-content {
+    margin: 15px;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.leaflet-popup-content img {
+    border-radius: 12px;
+
+    border: 3px solid #66bb6a;
+
+    margin-top: 10px;
+}
+.vine-left {
+    position: fixed;
+
+    left: 15px;
+
+    top: 150px;
+
+    font-size: 45px;
+
+    writing-mode: vertical-rl;
+
+    z-index: 999;
+}
+
+.vine-right {
+    position: fixed;
+
+    right: 15px;
+
+    top: 150px;
+
+    font-size: 45px;
+
+    writing-mode: vertical-rl;
+
+    z-index: 999;
+}
+
+header {
+    text-align: center;
+
+    margin-top: 20px;
+
+    margin-bottom: 20px;
+}
+
+.subtitle {
+   font-family: 'Press Start 2P', cursive;
+
+    color: #2e7d32;
+
+    font-size: 18px;
+
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+
+    margin-top: 30px;
+
+    padding: 20px;
+
+    font-family: 'Press Start 2P', cursive;
+
+    font-size: 10px;
+
+    color: #1b5e20;
+}
+
+</style>   
+</head>
+
+<body>
+
+<header>
+    <h1>🌿 NATIONAL PARKS OF INDIA 🌿</h1>
+
+    <p class="subtitle">
+    India's Wildlife Heritage
+    </p>
+</header>
+
+<div class="vine-left">🌿🍃🌿🍃🌿🍃🌿🍃🌿</div>
+
+<div class="vine-right">🌿🍃🌿🍃🌿🍃🌿🍃🌿</div>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([22.5, 80.0], 5);
+
+L.tileLayer(
+'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+).addTo(map);
+
+L.marker([26.57, 93.17])
+.addTo(map)
+.bindPopup(
+"<b>Kaziranga National Park</b><br>" +
+"State: Assam<br>" +
+"Famous Species: One-horned Rhino 🦏<br>" +
+"<img src='rhino.jpg' width='150'>"
+);
+
+L.marker([29.53, 78.77])
+.addTo(map)
+.bindPopup(
+"<b>Jim Corbett National Park</b><br>" +
+"State: Uttarakhand<br>" +
+"Famous Species: Bengal Tiger 🐅<br>" +
+"<img src='bengalTig.jpg' width='150'>"
+);
+
+L.marker([21.12, 70.82])
+.addTo(map)
+.bindPopup(
+"<b>Gir National Park</b><br>" +
+"State: Gujarat<br>" +
+"Famous Species: Asiatic Lion 🦁<br>" +
+"<img src= 'AsiaticLion.jpg' width='150'>"
+);
+
+L.marker([22.33, 80.61])
+.addTo(map)
+.bindPopup(
+"<b>Kanha National Park</b><br>" +
+"State: Madhya Pradesh<br>" +
+"Famous Species: Bengal Tiger 🐅<br>" +
+"<img src='bengalTig.jpg' width='150'>"
+);
+
+L.marker([9.53, 77.20])
+.addTo(map)
+.bindPopup(
+"<b>Periyar National Park</b><br>" +
+"State: Kerala<br>" +
+"Famous Species : Asian Elephant 🐘<br>" +
+"<img src= 'AsianEle.jpg' width='150'>"
+);
+
+L.marker([28.50, 80.57])
+.addTo(map)
+.bindPopup(
+    "<b>Dudhwa National Park</b><br>" +
+    "State: Uttar Pradesh<br>" +
+    "Famous Species: Swamp Deer<br>" +
+    "<img src= 'SwampDeer.jpg'  width='150'>"    
+);
+
+L.marker([13.01, 80.23])
+.addTo(map)
+.bindPopup(
+"<b>Guindy National Park</b><br>" +
+"State: Tamil Nadu<br>" +
+"Famous Species: Blackbuck 🦌<br>" +
+"<img src='BlackBuck.jpg' width='150'>"
+);
+
+L.marker([23.90, 84.20])
+.addTo(map)
+.bindPopup(
+"<b>Betla National Park</b><br>" +
+"State: Jharkhand<br>" +
+"Famous Species: Asian Elephant 🐘<br>" +
+"<img src='AsianEle.jpg' width='150'>"
+);
+
+L.marker([21.95, 88.75])
+.addTo(map)
+.bindPopup(
+"<b>Sundarbans National Park</b><br>" +
+"State: West Bengal<br>" +
+"Famous Species: Royal Bengal Tiger 🐅<br>" +
+"<img src='royalbengalTig.jpg' width='150'>"
+);
+
+L.marker([33.70, 77.60])
+.addTo(map)
+.bindPopup(
+"<b>Hemis National Park</b><br>" +
+"Union Territory: Ladakh<br>" +
+"Famous Species: Snow Leopard 🐆<br>" +
+"<img src='SnowLeopard.jpg' width='150'>"
+);
+
+</script>
+
+<footer>
+    Created by Michelle Minz 🌿 
+</footer>
+
+</body>
+</html>
